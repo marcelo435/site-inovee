@@ -500,3 +500,51 @@ h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 400; line-height: 1
 .post .ir { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
 .post a:hover .ir { background: var(--royal); border-color: var(--royal); color: #fff; }
 .post-meta { color: var(--steel); margin-top: 18px; }
+
+/* ─ Animações (só com a classe "anima", que o <head> liga; nada disso roda com "reduzir movimento") ─ */
+@keyframes subir { from { opacity: 0; translate: var(--de-x, 0) 28px; } to { opacity: 1; translate: 0 0; } }
+@keyframes pulo { from { transform: scale(0.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes flutuar { to { transform: translate(-34px, 42px) scale(1.18); } }
+
+/* Topo: título, texto e botões entram em sequência */
+.anima .hero h1 { animation: subir 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s both; }
+.anima .hero .lead { animation: subir 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.28s both; }
+.anima .hero-acoes { animation: subir 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.46s both; }
+
+/* Blocos que aparecem ao rolar (mesma lista de src/scripts/animar.ts) */
+.anima :is(.secao-topo, .destaque, .servico, .sobre > div:first-child, .principios > div, .passos li, .unidade, .online,
+  .faq > div:first-child, .faq-item, .contato > *, .noticias):not(.visivel) { opacity: 0; }
+.anima :is(.secao-topo, .destaque, .servico, .sobre > div:first-child, .principios > div, .passos li, .unidade, .online,
+  .faq > div:first-child, .faq-item, .contato > *, .noticias).visivel {
+  animation: subir 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--atraso, 0s) both;
+}
+.anima .destaque:first-child { --de-x: -36px; }
+.anima .destaque:nth-child(2) { --de-x: 36px; }
+
+/* Passos: a linha se desenha e os números saltam */
+.anima .passos::before { transform: scaleX(0); transform-origin: left; transition: transform 1.4s cubic-bezier(0.6, 0, 0.2, 1) 0.2s; }
+.anima .passos.visivel::before { transform: none; }
+.anima .passos li.visivel::before { animation: pulo 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--atraso, 0s) + 0.15s) both; }
+@media (max-width: 860px) {
+  .anima .passos::before { transform: scaleY(0); transform-origin: top; }
+  .anima .destaque:first-child, .anima .destaque:nth-child(2) { --de-x: 0; }
+}
+
+/* Destaques: bolhas de luz se movendo devagar */
+.destaque::before { content: ''; position: absolute; z-index: -1; left: -50px; bottom: -70px; width: 170px; height: 170px; border-radius: 50%; background: rgba(255, 255, 255, 0.06); }
+.anima .destaque::after { animation: flutuar 9s ease-in-out infinite alternate; }
+.anima .destaque::before { animation: flutuar 12s ease-in-out infinite alternate-reverse; }
+
+/* Brilho que atravessa os botões principais ao passar o mouse */
+.btn-solid, .destaque .btn { position: relative; overflow: hidden; isolation: isolate; }
+.btn-solid::after, .destaque .btn::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  translate: -120% 0; transition: translate 0.7s ease;
+}
+.destaque .btn::after { background: linear-gradient(110deg, transparent 30%, rgba(29, 78, 216, 0.16) 50%, transparent 70%); }
+.btn-solid:hover::after, .destaque .btn:hover::after { translate: 120% 0; }
+
+/* Quadros de princípios sobem um pouco ao passar o mouse */
+.principios > div { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.principios > div:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(29, 78, 216, 0.3); }

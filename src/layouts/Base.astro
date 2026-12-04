@@ -65,6 +65,13 @@ const schemas = [orgSchema, ...(schema ? (Array.isArray(schema) ? schema : [sche
           document.querySelector('meta[name="theme-color"]').setAttribute('content', '#04060c');
         }
       } catch (e) {}
+      // Liga as animações de entrada. Se o script delas não carregar em 3 s, desliga (o conteúdo nunca fica escondido).
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('anima');
+        setTimeout(function () {
+          if (!window.__animaOk) document.documentElement.classList.remove('anima');
+        }, 3000);
+      }
     </script>
 
     <meta property="og:type" content={type} />
@@ -101,5 +108,8 @@ const schemas = [orgSchema, ...(schema ? (Array.isArray(schema) ? schema : [sche
     <Footer />
     <aside aria-label="Atalho para o WhatsApp"><WhatsAppFloat /></aside>
     <CookieBanner />
+    <script>
+      import '../scripts/animar';
+    </script>
   </body>
 </html>
