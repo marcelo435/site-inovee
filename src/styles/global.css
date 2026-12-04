@@ -27,7 +27,7 @@
   --f-body: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
 
   --gutter: clamp(20px, 4vw, 56px);
-  --max: 1280px;
+  --max: 1480px;
   --radius-s: 10px;
   --radius-m: 18px;
   --radius-pill: 999px;

@@ -396,9 +396,10 @@ export function iniciarSimbolo(container: HTMLElement) {
       const texto = container.parentElement?.querySelector('.hero-inner > div');
       const caixa = container.getBoundingClientRect();
       const r = texto?.getBoundingClientRect();
-      // mesma largura útil do site (.wrap: até 1280 px, com margem lateral)
+      // mesma largura útil do site (.wrap: até --max, com margem lateral)
       const margem = Math.max(20, Math.min(56, w * 0.04));
-      const livreFim = (w + Math.min(w - 2 * margem, 1280)) / 2;
+      const maxSite = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--max')) || 1480;
+      const livreFim = (w + Math.min(w - 2 * margem, maxSite)) / 2;
       const livreIni = r ? r.right - caixa.left + 32 : w * 0.55;
       const cx = (livreIni + livreFim) / 2;
       const cy = r ? r.top - caixa.top + r.height / 2 : h / 2;
