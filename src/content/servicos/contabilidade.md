@@ -1,6 +1,5 @@
 ---
 titulo: "Contabilidade"
-icone: "📊"
 resumo: "Gestão contábil completa para decisões estratégicas com segurança e clareza financeira."
 descricaoSeo: "Contabilidade completa para MEI, pequenas, médias e grandes empresas. Escrituração, balanço, DRE e relatórios gerenciais. Atendimento em Pernambuco e todo o Brasil."
 portes: [mei, pequena, media, grande]

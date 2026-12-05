@@ -1,6 +1,5 @@
 ---
 titulo: "Portal Digital 24/7"
-icone: "📱"
 resumo: "Acesse documentos, boletos e relatórios a qualquer hora pelo nosso portal online."
 descricaoSeo: "Portal do cliente Inovee — acesse documentos, guias, boletos e relatórios contábeis 24 horas por dia, de qualquer lugar."
 portes: [mei, pequena, media, grande]

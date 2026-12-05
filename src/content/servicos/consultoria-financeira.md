@@ -1,6 +1,5 @@
 ---
 titulo: "Consultoria Financeira"
-icone: "💡"
 resumo: "Análise e planejamento financeiro para crescer com saúde, controle e estratégia."
 descricaoSeo: "Consultoria financeira para médias e grandes empresas. Fluxo de caixa, análise de custos e planejamento financeiro para crescer com controle."
 portes: [media, grande]

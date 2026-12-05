@@ -1,6 +1,5 @@
 ---
 titulo: "Gestão Fiscal"
-icone: "🧾"
 resumo: "Apuração e entrega de todas as obrigações. Simples Nacional, Lucro Presumido e Lucro Real."
 descricaoSeo: "Gestão fiscal e tributária para empresas do Simples Nacional, Lucro Presumido e Lucro Real. Apuração de impostos, declarações e planejamento tributário."
 portes: [mei, pequena, media, grande]

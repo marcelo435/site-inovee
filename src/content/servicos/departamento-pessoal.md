@@ -1,6 +1,5 @@
 ---
 titulo: "Departamento Pessoal"
-icone: "👥"
 resumo: "Gestão completa dos colaboradores, do contrato à rescisão, com segurança trabalhista."
 descricaoSeo: "Departamento pessoal terceirizado: folha de pagamento, admissão, demissão, eSocial, FGTS, férias e 13º salário. Segurança trabalhista para sua empresa."
 portes: [pequena, media, grande]

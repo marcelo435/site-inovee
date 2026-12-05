@@ -7,7 +7,6 @@ const servicos = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/servicos' }),
   schema: z.object({
     titulo: z.string(),
-    icone: z.string(),
     resumo: z.string(),
     descricaoSeo: z.string(),
     portes: z.array(z.enum(['mei', 'pequena', 'media', 'grande'])),

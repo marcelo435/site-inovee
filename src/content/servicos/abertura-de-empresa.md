@@ -1,6 +1,5 @@
 ---
 titulo: "Abertura de Empresa"
-icone: "🏢"
 resumo: "Abrimos sua empresa do início ao fim no regime mais vantajoso para o seu negócio."
 descricaoSeo: "Abertura de empresa em Pernambuco e todo o Brasil. MEI, ME, EPP e Ltda. Registro na Junta Comercial, CNPJ, alvarás e escolha do regime tributário."
 portes: [mei, pequena, media, grande]

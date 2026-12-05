@@ -108,10 +108,12 @@ Depois disso, cada alteração enviada ao GitHub publica o site sozinha, em cerc
 3. Espere a propagação, que pode levar algumas horas. Depois, conecte o domínio ao projeto na Cloudflare.
 4. Teste o site **e o e-mail**, enviando e recebendo. Só depois cancele ou reduza o plano do Wix.
 
-## Antes de publicar (pendências)
+## Pendências
 
-- [ ] CNPJ e registro no CRC em `src/data/empresa.ts`
-- [ ] Endereços, telefones e mapas das 4 unidades
+- [x] CNPJs das duas empresas (em `controladores`, `src/data/empresa.ts`)
+- [ ] Número do CRC em `src/data/empresa.ts`
+- [x] Endereços das 4 unidades
+- [ ] Fotos novas das unidades, telefones próprios e links do Google Maps (`src/content/unidades/*.md`)
 - [ ] Revisão jurídica da Política de Privacidade (`src/pages/politica-de-privacidade.astro`)
-- [ ] Revisão do artigo de exemplo do blog
-- [ ] Confirmar o domínio oficial em `astro.config.mjs`, `public/robots.txt` e `src/data/empresa.ts`
+- [ ] Revisão do artigo do blog
+- [x] Domínio oficial (www.inoveecontabilidade.com) em `astro.config.mjs`, `public/robots.txt` e `src/data/empresa.ts`
